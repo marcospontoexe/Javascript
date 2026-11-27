@@ -1,15 +1,38 @@
 # JavaScript
 
-Repositório dos meus estudos de JavaScript no navegador (client-side). Aqui estão os projetos e exercícios que desenvolvi em três cursos, os exemplos de cada tópico estudado e uma apostila com a teoria (mais abaixo).
+Este repositório guarda o que estudei de JavaScript no navegador em três cursos. Aqui estão um jogo, cinco exercícios, exemplos curtos de cada tópico e uma apostila com a teoria. A primeira parte é uma vitrine para quem quer ver os projetos funcionando. A segunda, a [Apostila de JavaScript](#apostila-de-javascript), é para quem está começando e quer aprender a linguagem com códigos que dá para copiar e rodar.
 
 **Tecnologias:** HTML5, CSS3, JavaScript (ES6+), DOM, BOM e Bootstrap 4.
 
 **Site com os projetos funcionando:** [marcospontoexe.github.io/Javascript](https://marcospontoexe.github.io/Javascript/)
 
+## Índice
+
+- [Cursos](#cursos)
+- [Projetos](#projetos)
+  - [Mata Mosquito](#mata-mosquito)
+- [Exercícios](#exercícios)
+- [Exemplos por tópico](#exemplos-por-tópico)
+- [Como executar](#como-executar)
+- [Apostila de JavaScript](#apostila-de-javascript)
+  - [O que é JavaScript](#o-que-é-javascript)
+  - [Primeiro HTML com JavaScript](#primeiro-html-com-javascript)
+  - [Entrada de dados](#entrada-de-dados)
+  - [Variáveis](#variáveis)
+  - [Números e operadores](#números-e-operadores)
+  - [Condicionais](#condicionais)
+  - [Laços de repetição](#laços-de-repetição)
+  - [Arrays](#arrays)
+  - [DOM](#dom)
+  - [Como selecionar elementos](#como-selecionar-elementos)
+  - [Eventos](#eventos)
+  - [Exemplos de manipulação do DOM](#exemplos-de-manipulação-do-dom)
+  - [Para continuar](#para-continuar)
+
 ## Cursos
 
 | Curso | Plataforma | Material neste repositório |
-|-------|------------|----------------------------|
+| --- | --- | --- |
 | [Curso de JavaScript e ECMAScript para Iniciantes](https://www.youtube.com/playlist?list=PLHz_AreHm4dlsK3Nr9GVvXCbpQyHQl1o1) | Curso em Vídeo (YouTube) | [curso em vídeo](https://github.com/marcospontoexe/Javascript/tree/main/material%20did%C3%A1tico/curso%20em%20v%C3%ADdeo) |
 | [Desenvolvedor Web Completo](https://www.udemy.com/course/curso-desenvolvedor-web-completo/) | Udemy | [Desenvolvedor web completo](https://github.com/marcospontoexe/Javascript/tree/main/material%20did%C3%A1tico/Udemy/Desenvolvedor%20web%20completo) |
 | [Desenvolvimento Web Completo](https://www.udemy.com/course/web-completo/) | Udemy | [Desenvolvimento Web Completo 2022](https://github.com/marcospontoexe/Javascript/tree/main/material%20did%C3%A1tico/Udemy/Desenvolvimento%20Web%20Completo%202022) |
@@ -20,24 +43,46 @@ Repositório dos meus estudos de JavaScript no navegador (client-side). Aqui est
 
 <img src="https://github.com/marcospontoexe/Javascript/blob/main/material%20did%C3%A1tico/Udemy/Desenvolvimento%20Web%20Completo%202022/PROJETOS/01-mata-mosca/imagens/game.png?raw=true" alt="Logotipo do jogo Mata Mosquito" width="180">
 
-Jogo em que o jogador clica nos mosquitos que aparecem na tela antes que eles sumam. Cada mosquito que escapa esvazia um dos corações de vida; quem resistir até o fim do cronômetro de 15 segundos vence.
+Jogo em que o jogador clica nos mosquitos que aparecem na tela antes que eles sumam. Cada mosquito que escapa esvazia um dos três corações. Com os três vazios, o próximo que escapar encerra a partida. Quem aguentar até o fim do cronômetro, que começa em 15 segundos, vence.
 
-- Três níveis de dificuldade (Normal, Difícil e Chuck Norris), que mudam o intervalo entre os mosquitos (1,5 s, 1 s e 0,75 s). O nível escolhido chega à página do jogo pela query string da URL.
+- Três níveis de dificuldade (Normal, Difícil e Chuck Norris) mudam o intervalo em que um mosquito novo aparece: 1,5 s, 1 s e 0,75 s. Esses valores estão no `jogo.js`, na variável `criaMosquitoTempo` (1500, 1000 e 750 ms), e os 15 segundos estão na variável `tempo`.
 - Cada mosquito surge com posição, tamanho e direção aleatórios, dentro de uma área que acompanha o tamanho da janela.
 - Conceitos praticados: `setInterval`/`clearInterval`, `Math.random`, criação e remoção de elementos com o DOM, navegação entre páginas com `window.location` e layout com Bootstrap 4.
 - [Jogar online](https://marcospontoexe.github.io/Javascript/material%20did%C3%A1tico/Udemy/Desenvolvimento%20Web%20Completo%202022/PROJETOS/01-mata-mosca/index.html) · [Código-fonte](https://github.com/marcospontoexe/Javascript/tree/main/material%20did%C3%A1tico/Udemy/Desenvolvimento%20Web%20Completo%202022/PROJETOS/01-mata-mosca)
 
-### Exercícios (Curso em Vídeo)
+O jogo tem quatro páginas, ligadas assim:
+
+```mermaid
+flowchart TD
+    A["index.html: escolha do nível"] --> B{Nível escolhido?}
+    B -->|Não| C([Alerta pede um nível])
+    C --> A
+    B -->|Sim| D["app.html?nivel: partida"]
+    D -->|Cronômetro terminou| E[vitoria.html]
+    D -->|Mosquito escapou com os 3 corações vazios| F[fim_de_jogo.html]
+    E -->|Reiniciar| A
+    F -->|Reiniciar| A
+```
+
+Os retângulos com nome de arquivo são as páginas, e as setas mostram o que leva de uma a outra. O losango é a checagem que o `index.html` faz quando o jogador clica em **Iniciar Jogo**, e a caixa arredondada é o alerta que aparece se nenhum nível foi escolhido.
+
+O nível escolhido no `index.html` chega ao `app.html` pela query string, o trecho da URL depois do `?` (por exemplo, `app.html?dificil`), e o `jogo.js` o lê com `window.location.search`. Abrir o `app.html` direto também funciona, mas sempre no nível Normal: sem nada na query string, o jogo fica com o intervalo padrão de 1,5 s.
+
+## Exercícios
+
+Os cinco exercícios são do Curso em Vídeo. Cada um fica numa pasta com `index.html`, `script.js` e `style.css`.
 
 | Exercício | O que faz | Conceitos praticados | Online |
-|-----------|-----------|----------------------|--------|
+| --- | --- | --- | --- |
 | [Hora do dia](https://github.com/marcospontoexe/Javascript/tree/main/material%20did%C3%A1tico/curso%20em%20v%C3%ADdeo/EXERC%C3%8DCIOS/01-horas) | Lê a hora do sistema ao abrir a página e mostra "Bom dia", "Boa tarde" ou "Boa noite", com imagem e cor de fundo de acordo com o período. | `Date`, `if/else`, estilos alterados pelo DOM | [abrir](https://marcospontoexe.github.io/Javascript/material%20did%C3%A1tico/curso%20em%20v%C3%ADdeo/EXERC%C3%8DCIOS/01-horas/index.html) |
 | [Verificador de idade](https://github.com/marcospontoexe/Javascript/tree/main/material%20did%C3%A1tico/curso%20em%20v%C3%ADdeo/EXERC%C3%8DCIOS/02-idade) | Calcula a idade a partir do ano de nascimento e mostra uma foto da faixa etária (bebê, criança, adolescente, jovem, adulto ou idoso) de acordo com o sexo escolhido. | Validação de entrada, `if/else` encadeado, criação de `<img>` pelo DOM | [abrir](https://marcospontoexe.github.io/Javascript/material%20did%C3%A1tico/curso%20em%20v%C3%ADdeo/EXERC%C3%8DCIOS/02-idade/index.html) |
 | [Contador](https://github.com/marcospontoexe/Javascript/tree/main/material%20did%C3%A1tico/curso%20em%20v%C3%ADdeo/EXERC%C3%8DCIOS/03-contador) | Conta de um número inicial até um final, em ordem crescente ou regressiva, com o passo informado pelo usuário. | Laço `for`, validação de entrada, emojis com `\u{...}` | [abrir](https://marcospontoexe.github.io/Javascript/material%20did%C3%A1tico/curso%20em%20v%C3%ADdeo/EXERC%C3%8DCIOS/03-contador/index.html) |
-| [Tabuada](https://github.com/marcospontoexe/Javascript/tree/main/material%20did%C3%A1tico/curso%20em%20v%C3%ADdeo/EXERC%C3%8DCIOS/04-tabuada) | Gera a tabuada de 0 a 10 do número digitado dentro de uma lista. | Laço `for`, `createElement` e `appendChild` | [abrir](https://marcospontoexe.github.io/Javascript/material%20did%C3%A1tico/curso%20em%20v%C3%ADdeo/EXERC%C3%8DCIOS/04-tabuada/index.html) |
+| [Tabuada](https://github.com/marcospontoexe/Javascript/tree/main/material%20did%C3%A1tico/curso%20em%20v%C3%ADdeo/EXERC%C3%8DCIOS/04-tabuada) | Gera a tabuada de 0 a 10 do número digitado e a mostra numa caixa de seleção. | Laço `for`, `createElement` e `appendChild` | [abrir](https://marcospontoexe.github.io/Javascript/material%20did%C3%A1tico/curso%20em%20v%C3%ADdeo/EXERC%C3%8DCIOS/04-tabuada/index.html) |
 | [Analisador de números](https://github.com/marcospontoexe/Javascript/tree/main/material%20did%C3%A1tico/curso%20em%20v%C3%ADdeo/EXERC%C3%8DCIOS/05-funcao%2Barray) | Guarda números de 1 a 100 sem repetição e, ao concluir, mostra quantidade, maior, menor, soma e média. | Arrays (`push`, `indexOf`), funções, laço `for...in` | [abrir](https://marcospontoexe.github.io/Javascript/material%20did%C3%A1tico/curso%20em%20v%C3%ADdeo/EXERC%C3%8DCIOS/05-funcao%2Barray/index.html) |
 
-### Exemplos por tópico
+## Exemplos por tópico
+
+Exemplos curtos, um por assunto, separados pelo curso de onde vieram:
 
 - **Curso em Vídeo:** [variáveis](https://github.com/marcospontoexe/Javascript/tree/main/material%20did%C3%A1tico/curso%20em%20v%C3%ADdeo/01-variaveis), [operadores](https://github.com/marcospontoexe/Javascript/tree/main/material%20did%C3%A1tico/curso%20em%20v%C3%ADdeo/02-operadores), [botão](https://github.com/marcospontoexe/Javascript/tree/main/material%20did%C3%A1tico/curso%20em%20v%C3%ADdeo/03-botao), [DOM](https://github.com/marcospontoexe/Javascript/tree/main/material%20did%C3%A1tico/curso%20em%20v%C3%ADdeo/04-DOM), [eventos](https://github.com/marcospontoexe/Javascript/tree/main/material%20did%C3%A1tico/curso%20em%20v%C3%ADdeo/05-eventos) (lâmpada, menu e soma de valores), [condições](https://github.com/marcospontoexe/Javascript/tree/main/material%20did%C3%A1tico/curso%20em%20v%C3%ADdeo/06-condi%C3%A7%C3%B5es) (`if` e `switch`), [arrays](https://github.com/marcospontoexe/Javascript/tree/main/material%20did%C3%A1tico/curso%20em%20v%C3%ADdeo/08-variaveis_compostas(array)/01-array), [funções](https://github.com/marcospontoexe/Javascript/tree/main/material%20did%C3%A1tico/curso%20em%20v%C3%ADdeo/09-funcoes) e [objetos](https://github.com/marcospontoexe/Javascript/tree/main/material%20did%C3%A1tico/curso%20em%20v%C3%ADdeo/10-objeto).
 - **Udemy – Desenvolvedor Web Completo:** objetos nativos [`Math`](https://github.com/marcospontoexe/Javascript/tree/main/material%20did%C3%A1tico/Udemy/Desenvolvedor%20web%20completo/01-math), [`String`](https://github.com/marcospontoexe/Javascript/tree/main/material%20did%C3%A1tico/Udemy/Desenvolvedor%20web%20completo/02-string) e [`Date`](https://github.com/marcospontoexe/Javascript/tree/main/material%20did%C3%A1tico/Udemy/Desenvolvedor%20web%20completo/03-date), e [objetos literais](https://github.com/marcospontoexe/Javascript/tree/main/material%20did%C3%A1tico/Udemy/Desenvolvedor%20web%20completo/04-objeto).
@@ -45,99 +90,104 @@ Jogo em que o jogador clica nos mosquitos que aparecem na tela antes que eles su
 
 ## Como executar
 
-Não há dependências nem etapa de build. Use o [site](https://marcospontoexe.github.io/Javascript/), ou clone o repositório e abra no navegador o arquivo `.html` do exemplo ou projeto.
+Não há nada para instalar nem compilar: os arquivos são HTML, CSS e JavaScript puros e rodam direto no navegador. O jeito mais rápido é abrir o [site](https://marcospontoexe.github.io/Javascript/) e escolher o projeto ou o exercício.
+
+Para rodar no seu computador:
+
+1. Baixe o repositório pelo botão **Code → Download ZIP** do GitHub ou com o Git:
+
+   ```bash
+   git clone https://github.com/marcospontoexe/Javascript.git
+   ```
+
+2. Abra no navegador o `index.html` da raiz do repositório. É a mesma página inicial do site, com links para o jogo, os exercícios e os exemplos por tópico. Se preferir, abra direto o `.html` do exemplo que quiser ver.
+
+O Mata Mosquito carrega o Bootstrap pela internet. Sem conexão, o jogo funciona, mas nas telas de início e de fim o seletor de nível e os botões perdem a formatação e ficam encostados à esquerda.
 
 ---
 
 ## Apostila de JavaScript
 
-Agora trabalharemos com uma linguagem de programação que será processada no navegador, o
-ambiente que nos permite interagir com o cliente da aplicação web.
+Esta apostila resume a teoria dos cursos para quem está começando. Ela cobre a sintaxe básica do JavaScript e o uso do DOM para mudar uma página HTML. Cada tópico traz um código pronto e, quando existe, o link para o exemplo correspondente neste repositório.
 
-A linguagem de programação, em questão, é o **JavaScript**. Veja a seguir os pontos de destaque
-dessa linguagem.
+Para testar os códigos:
 
-- É uma **linguagem de programação**, pois provê todos os recursos de processamento, como
-  variáveis, comandos condicionais (_if/else_), laços de repetição (_for/while_) e funções, por exemplo.
-- O JavaScript, ou apenas **JS**, é uma linguagem de programação de uso geral, aplicada
-  principalmente para desenvolvimento web, mas que também pode ser utilizada para o
-  desenvolvimento de software de forma geral.
+- Os trechos que começam com `<!DOCTYPE html>` são páginas completas. Salve o trecho num arquivo `.html` e abra o arquivo no navegador. Todas têm a linha `<meta charset="utf-8">`, que faz os acentos aparecerem certos quando o arquivo é aberto do seu computador.
+- Os trechos curtos de JavaScript com valores de exemplo podem ser colados no console do navegador. Para abrir o console, aperte F12 e escolha a aba **Console**.
+- Trechos com palavras como `condição` ou `expression` no lugar dos valores mostram só o formato do comando e não rodam sozinhos.
 
+### O que é JavaScript
 
-> **IMPORTANTE**
->
-> Inicialmente, o JS foi criado para adicionar processamento no lado cliente da aplicação
-> web. Contudo, essa poderosa linguagem de programação acabou expandindo suas
-> aplicações. Atualmente, o lado servidor também pode ser desenvolvido com JS, com a
-> solução **Node.JS**, que é um ambiente de execução JavaScript server-side – ou lado servidor.  
-> Não trabalharemos com esse aspecto da linguagem nesta disciplina, contudo é possível
-> obter mais detalhes sobre o Node.JS em:  
-> [https://nodejs.org/pt-br/about/](https://nodejs.org/pt-br/about/)  
->  
-> O JavaScript foi inventado por Brendan Eich, em 1995, e tornou-se um padrão ECMA  
-> ([https://www.ecma-international.org/](https://www.ecma-international.org/)) em 1997.  
-> ECMA-262 é o nome oficial do padrão. ECMAScript é o nome oficial da linguagem.  
->
-> **JavaScript não é Java.** São linguagens completamente diferentes,  
-> tanto em conceito quanto em projeto.  
+O JavaScript, ou só JS, é a linguagem de programação que roda no navegador, do lado do cliente, isto é, no computador de quem está vendo a página (o servidor é o computador que envia a página). É uma linguagem completa, com variáveis, condicionais (`if/else`), laços de repetição (`for/while`) e funções. Nasceu para a web, mas serve para outros tipos de programa.
 
+> Hoje o JavaScript também roda no servidor, com o [Node.js](https://nodejs.org/pt-br/about/), um ambiente que executa JS fora do navegador. Esta apostila trata só do JavaScript no navegador.
 
-**HTML + CSS + JavaScript**
+O JavaScript foi criado por Brendan Eich em 1995 e virou padrão da [Ecma International](https://www.ecma-international.org/) em 1997. O nome oficial do padrão é ECMA-262, e o da linguagem, ECMAScript. Apesar do nome, JavaScript não é Java: são linguagens diferentes, no conceito e no projeto.
 
-- O **HTML** estrutura o layout de um documento web, ou organiza os elementos visuais de um documento.  
-- O **CSS** formata a exibição dos elementos HTML, ou trata o estilo de apresentação do conteúdo do documento.  
-- O **JavaScript** melhora a interatividade do cliente com a aplicação, ou controla os conteúdos do documento para que eles sejam utilizados pelo usuário conforme definido pelas funcionalidades e requisitos da aplicação.
+#### HTML, CSS e JavaScript
 
-![Figura 1](https://github.com/marcospontoexe/Javascript/blob/main/imagens/1.jpeg)
+Cada uma das três linguagens cuida de uma parte da página:
 
----
+- O HTML define o conteúdo e a estrutura: títulos, parágrafos, botões e imagens.
+- O CSS define a aparência desse conteúdo, como cores, fontes, tamanhos e posição.
+- O JavaScript cuida da interatividade. Ele reage às ações de quem usa a página e muda o conteúdo enquanto ela está aberta.
 
-## PRÁTICA: O meu primeiro HTML com JavaScript
+![Três ícones de arquivo: HTML para o conteúdo, CSS para o estilo e JavaScript para a interatividade](https://github.com/marcospontoexe/Javascript/blob/main/imagens/1.jpeg)
+
+### Primeiro HTML com JavaScript
+
+Esta página tem um botão que, ao ser clicado, escreve a data e a hora atuais logo abaixo dele.
 
 ```html
 <!DOCTYPE html>
 <html>
+<head>
+<meta charset="utf-8">
+</head>
 <body>
 
 <h2>Meu primeiro Javascript</h2>
 
-<button type="button" onclick = "document.getElementById('textoDataHora').innerHTML = Date()">
+<button type="button" onclick="document.getElementById('textoDataHora').innerHTML = Date()">
 Clique em mim para apresentar a data e hora atuais.</button>
 
-<p id="textoDataHora"></p> <!-- Elemento HTML parágrafo,   -->                         
-                           <!-- inicialmente está vazio   -->
-</body>                    <!-- Após clicar no botão, o JS -->
-</html>                    <!--  muda innerHTML=data+hora  -->
+<!-- Parágrafo vazio: depois do clique, o JavaScript coloca a data e a hora aqui -->
+<p id="textoDataHora"></p>
+
+</body>
+</html>
 ```
 
-> **Observe no código HTML:**  
-> - O elemento HTML `<button>` possui um evento `onclick`, que ocorre quando o usuário clica no botão.  
-> - Neste momento, o JavaScript é acionado e altera o elemento HTML com `id="textoDataHora"`, que neste caso é um parágrafo (`<p>`).  
-> - A propriedade `innerHTML` define, ou retorna, o conteúdo HTML (ou HTML interno) de um elemento, incluindo texto e tags.  
-> - O método JavaScript `Date()` retorna a data e a hora atuais.  
-> - Como o elemento `<p>` está após o elemento `<button>`, o texto com a data e hora atuais aparece após o botão, como indicado na figura deste exemplo.
+O que acontece no código:
 
-![Figura 2: HTML com JavaScript](https://github.com/marcospontoexe/Javascript/blob/main/imagens/2.jpeg)  
+- O `<button>` tem o atributo `onclick`, que diz o que fazer quando alguém clica no botão.
+- No clique, o JavaScript procura o elemento com `id="textoDataHora"`, que é o parágrafo `<p>`, e troca o conteúdo dele.
+- A propriedade `innerHTML` lê ou troca o conteúdo HTML de dentro de um elemento, incluindo texto e tags.
+- A função `Date()` devolve a data e a hora atuais em forma de texto.
+- Como o `<p>` vem depois do `<button>`, a data aparece logo abaixo do botão, como mostra a imagem a seguir.
 
-### Posicionamento do JavaScript: `<script> ... </script>`
+![Página com o título "Meu primeiro Javascript", o botão já clicado e, abaixo dele, a data e a hora preenchidas pelo JavaScript](https://github.com/marcospontoexe/Javascript/blob/main/imagens/2.jpeg)
 
-Colocar scripts na parte inferior do elemento `<body>` geralmente permite que todos os elementos HTML da página já estejam disponíveis para serem acessados via JavaScript (na sequência da aula veremos como garantir que isso ocorra).
+#### Onde colocar o script
 
-### Eventos JavaScript em atributos HTML
+Quando o `<script>` fica no fim do `<body>`, o navegador já leu todos os elementos da página antes de rodar o código, e o JavaScript consegue encontrá-los. Se o script ficar no `<head>`, ele roda antes de o navegador ler o `<body>`, e os elementos ainda não existem. Para garantir que a página está pronta, seja qual for a posição do script, use o evento `DOMContentLoaded`, explicado em [Eventos](#eventos).
 
-Neste exemplo fizemos a definição do evento de `click` do botão diretamente em um atributo HTML chamado `onclick`. Apesar de ser a maneira mais fácil de realizar a chamada do evento, **não é uma boa prática**. Vamos utilizar esta abordagem nos primeiros exemplos, mas na sequência iremos verificar qual é a maneira recomendada de atribuição de eventos em JavaScript.
+#### Eventos em atributos HTML
 
-[Veja um exemplo](https://github.com/marcospontoexe/Javascript/tree/main/material%20did%C3%A1tico/curso%20em%20v%C3%ADdeo/03-botao).
+Neste exemplo, o clique foi definido direto no atributo `onclick` do botão. É o jeito mais fácil, mas não é uma boa prática: mistura o comportamento (JavaScript) com a estrutura (HTML), e cada elemento fica com uma única função por evento. Os primeiros exemplos usam essa forma para simplificar. A forma recomendada, com `addEventListener`, também está em [Eventos](#eventos).
 
----
+[Veja um exemplo de botão com `onclick`](https://github.com/marcospontoexe/Javascript/tree/main/material%20did%C3%A1tico/curso%20em%20v%C3%ADdeo/03-botao).
 
-## JavaScript – Visão geral
+### Entrada de dados
 
-### Tratamento de entrada de dados com JavaScript
+Esta página pergunta o nome e o número favorito de quem a abre e escreve as respostas na tela. As perguntas são feitas com `prompt`, uma caixa de diálogo do navegador onde a pessoa digita a resposta.
 
 ```html
 <!DOCTYPE html>
 <html>
+<head>
+    <meta charset="utf-8">
+</head>
 <body>
     <h2>Demonstração de JavaScript</h2>
     <p id="nom">Para conhecer você, clique no botão abaixo</p>
@@ -146,13 +196,12 @@ Neste exemplo fizemos a definição do evento de `click` do botão diretamente e
     <p id="tp_nom"></p>
     <p id="tp_num"></p>
     <button type="button" onclick="myFunction()">Ao acionar este botão, vou conhecer você!</button>
-    
+
     <script>
     // Declara uma função sem parâmetros de entrada.
     function myFunction() {
-    
-        // Declara variáveis "nome" e "num"
-        // Em seguida atribui os valores digitados pelo usuário, no "prompt"
+
+        // Declara as variáveis "nom" e "num" e guarda nelas o que o usuário digitar no prompt
         let nom = prompt("Qual o seu nome? ");
         let num = prompt("Qual o seu número favorito? ");
 
@@ -160,100 +209,92 @@ Neste exemplo fizemos a definição do evento de `click` do botão diretamente e
         document.getElementById("nom").innerHTML = "Olá " + nom + "! É muito bom conhecer você!";
         document.getElementById("num").innerHTML = num + " também é meu número preferido! :D";
 
-        // Exibe os tipos de dados das variáveis "nom" e "num" dos elementos HTML com id="tp_nom" e id="tp_num"
+        // Mostra o tipo de dado das variáveis "nom" e "num" nos elementos com id="tp_nom" e id="tp_num"
         document.getElementById("tp_nom").innerHTML = "A variável \"nom\" é uma " + typeof nom;
         document.getElementById("tp_num").innerHTML = "A variável \"num\" é uma " + typeof num;
-        
+
     }
     </script>
 </body>
 </html>
 ```
 
-> **Observe no código HTML:**  
-> - Escrevemos comentários inline com barras inclinadas duplas: `//`.  
-> - Blocos de comentários são delimitados por `/* ... */`.  
-> - Definimos uma função sem parâmetros de entrada `function myFunction() { ... }`, que usa a palavra reservada `function` para indicar o início do bloco da função.  
-> - Verificamos que precisamos encerrar um comando com `;` ou delimitar um conjunto de comandos com `{ ... }`.  
-> - Usamos a palavra reservada `let` para indicar a criação de uma variável.  
-> - Concatenamos strings com `+`.  
-> - Usamos o caractere reservado `"` dentro de uma string com ajuda da barra invertida `"`, como no exemplo: `"A variável "nom" é uma "`. Nesse caso, queremos que as aspas duplas apareçam no texto, e não sejam confundidas com delimitadores de string.  
-> - Chamamos o código da função com o acionamento do elemento HTML `<button>`, indicando no seu evento `onclick="myFunction()"`.
+O que acontece no código:
 
-![Figura 2: Entrada de dados com JavaScript](https://github.com/marcospontoexe/Javascript/blob/main/imagens/3.jpeg)  
+- Comentários de uma linha começam com `//`. Comentários de várias linhas ficam entre `/*` e `*/`.
+- `function myFunction() { ... }` declara uma função, um bloco de código com nome que só roda quando é chamado. Esta não recebe parâmetros.
+- O botão chama a função pelo atributo `onclick="myFunction()"`.
+- `let` cria uma variável. A seção [Variáveis](#variáveis) explica os detalhes.
+- Cada comando termina com `;`, e as chaves `{ ... }` agrupam um conjunto de comandos. O JavaScript coloca o `;` sozinho em muitos casos, mas escrever evita surpresas.
+- O `+` junta textos. Em programação, um texto é chamado de string.
+- Para escrever aspas duplas dentro de uma string que já está entre aspas duplas, coloque uma barra invertida antes delas. Assim, `"A variável \"nom\" é uma "` aparece na tela como `A variável "nom" é uma`.
+- `typeof` diz o tipo de uma variável. As duas aparecem como `string`, até o número favorito, porque o `prompt` sempre devolve texto. Para fazer contas com ele, converta antes com `Number(num)`.
 
-Vamos detalhar mais alguns exemplos de JavaScript, para compreender melhor os seus recursos.  
-Para isso, primeiramente, precisamos conhecer alguns fundamentos do JavaScript, para então utilizá-los.
+![Página "Demonstração de JavaScript" antes do clique no botão "Ao acionar este botão, vou conhecer você!"](https://github.com/marcospontoexe/Javascript/blob/main/imagens/3.jpeg)
 
----
+### Variáveis
 
-### Criando variáveis para o JavaScript
+Uma variável é um nome que guarda um valor para ser usado depois. No JavaScript atual, as variáveis são declaradas com `let` ou `const`.
+
 [Veja um exemplo](https://github.com/marcospontoexe/Javascript/tree/main/material%20did%C3%A1tico/curso%20em%20v%C3%ADdeo/01-variaveis).
 
-#### Palavras Reservadas para Variáveis
-
-Em JavaScript, utilizamos `let` e `const` para declarar variáveis.
-
-- **`let`**: Utilizada para declarar variáveis que podem ter seu valor alterado posteriormente.  
-  O escopo de uma variável declarada com `let` é limitado ao bloco onde ela é definida.
+Use `let` para uma variável cujo valor pode mudar depois. Ela só existe dentro do bloco `{ ... }` em que foi criada, o que se chama escopo de bloco.
 
 ```js
 let meuNome;          // Declara a variável
-meuNome = 'Pedro';    // Atribui valor à variável
+meuNome = 'Pedro';    // Atribui um valor à variável
 
-let idade = 27;       // Declara e atribui valor à variável
+let idade = 27;       // Declara e atribui um valor na mesma linha
 ```
 
-- **`const`**: Utilizada para declarar constantes, ou seja, valores que não podem ser alterados após a atribuição inicial.  
-  Assim como `let`, `const` também tem escopo de bloco.
+Use `const` para uma constante: o valor é atribuído uma vez e não pode ser trocado. A constante também tem escopo de bloco.
 
 ```js
 const a = 5;
-const b = 6;          // Valores de 'a' e 'b' não poderão ser alterados
+const b = 6;          // Os valores de 'a' e 'b' não podem ser alterados
 
-let soma = a + b;     // soma é 11, mas poderá ser alterada
+let soma = a + b;     // soma vale 11, mas pode ser alterada depois
+```
 
+#### E o var?
+
+O `let` e o `const` entraram no JavaScript em 2015, na versão chamada ES6. Antes deles, as variáveis eram declaradas com `var`, que ainda funciona:
+
+```js
 var variavelGlobal = 'Var tem escopo de função ou global';
 ```
 
-- **`let` e `const`**: Essas palavras reservadas foram adicionadas ao padrão JavaScript em 2015 (ES6) e oferecem uma forma mais segura e robusta de declarar variáveis comparadas ao `var`.
-
-> **Notas sobre `var`**  
-> Embora ainda suportado, `var` não é recomendado em código moderno por causa de seu comportamento de escopo de função, o que pode levar a bugs difíceis de rastrear. Preferimos `let` e `const` por sua clareza e segurança.
-
-```html
-var variavelGlobal = 'Var tem escopo de função ou global'; 
-```
-
-#### Compatibilidade de Navegadores
-
-A maioria dos navegadores modernos suporta `let` e `const`, portanto iremos adotá-los em detrimento ao `var`. Utilizar `let` e `const` melhora a legibilidade, manutenção e segurança do código, alinhando-o com as melhores práticas recomendadas no desenvolvimento moderno em JavaScript. 
- 
-> Links úteis:  
-> - [https://www.w3schools.com/js/js_variables.asp](https://www.w3schools.com/js/js_variables.asp)  
-> - [https://www.w3schools.com/js/js_let.asp](https://www.w3schools.com/js/js_let.asp)  
-> - [https://www.w3schools.com/js/js_const.asp](https://www.w3schools.com/js/js_const.asp)  
-> - [https://developer.mozilla.org/pt-BR/docs/Learn/JavaScript/First_steps/Variables](https://developer.mozilla.org/pt-BR/docs/Learn/JavaScript/First_steps/Variables)
-
----
-
-### Números e operadores
-[Veja um exemplo](https://github.com/marcospontoexe/Javascript/tree/main/material%20did%C3%A1tico/curso%20em%20v%C3%ADdeo/02-operadores).
-
-#### Utilizando Números
-
-Experimente declarar os comandos a seguir no console da janela de inspeção do navegador:
+O problema do `var` é o escopo. Uma variável criada com ele dentro de um `if` ou de um `for` continua existindo fora do bloco, e isso abre espaço para bugs difíceis de achar:
 
 ```js
-let A = 10; // Declara variável inteira
-let B = 7.89 ;   // Declara variável com ponto flutuante
-typeof A;        // Retorna o tipo de dados da variável = number
-typeof B; // Retorna o tipo de dados da variável = number
+if (true) {
+  var x = 1;
+  let y = 2;
+}
+console.log(x);   // 1: o var continua existindo fora do bloco
+console.log(y);   // Erro "y is not defined": o let só existe dentro do bloco
 ```
 
-- Valores numéricos são tratados como `number`, o que facilita o tratamento de valores numéricos.  
+Por isso, prefira `let` e `const`, que todos os navegadores atuais aceitam. Alguns exemplos antigos deste repositório ainda usam `var` porque seguem o estilo das aulas.
 
-Com valores numericos podemos realizar as operações aritméticas:
+Para saber mais: [W3Schools – variáveis](https://www.w3schools.com/js/js_variables.asp), [W3Schools – let](https://www.w3schools.com/js/js_let.asp), [W3Schools – const](https://www.w3schools.com/js/js_const.asp) e [MDN – variáveis](https://developer.mozilla.org/pt-BR/docs/Learn/JavaScript/First_steps/Variables).
+
+### Números e operadores
+
+O JavaScript usa um único tipo, `number`, tanto para números inteiros quanto para números com casas decimais. Para conferir, cole no console:
+
+```js
+let A = 10;      // Número inteiro
+let B = 7.89;    // Número com casas decimais
+typeof A;        // 'number'
+typeof B;        // 'number'
+```
+
+[Veja um exemplo](https://github.com/marcospontoexe/Javascript/tree/main/material%20did%C3%A1tico/curso%20em%20v%C3%ADdeo/02-operadores).
+
+Nas três tabelas abaixo, a coluna Resultado mostra o que o console devolve quando você cola o código da coluna Exemplo.
+
+#### Operadores aritméticos
 
 | Operador | Descrição         | Exemplo           | Resultado |
 |----------|-------------------|-------------------|-----------|
@@ -266,100 +307,92 @@ Com valores numericos podemos realizar as operações aritméticas:
 | `++`     | Incremento (+1)   | `x = 3; x++; x`   | `4`       |
 | `--`     | Decremento (-1)   | `x = 3; x--; x`   | `2`       |
 
+#### Operadores de atribuição
 
-> **SAIBA MAIS**  
-> Links úteis sobre operadores:  
-> - [https://www.w3schools.com/js/js_operators.asp](https://www.w3schools.com/js/js_operators.asp)  
-> - [https://developer.mozilla.org/pt-BR/docs/Learn/JavaScript/First_steps/Math](https://developer.mozilla.org/pt-BR/docs/Learn/JavaScript/First_steps/Math)
+Cada um faz uma conta com a própria variável e guarda o resultado nela. Por exemplo, `x += 4` é o mesmo que `x = x + 4`.
 
-#### Operadores de Atribuição
+| Operador | Equivale a   | Exemplo                 | Resultado |
+|----------|--------------|-------------------------|-----------|
+| `+=`     | `x = x + y`  | `x = 3; x += 4; x`      | `7`       |
+| `-=`     | `x = x - y`  | `x = 3; x -= 4; x`      | `-1`      |
+| `*=`     | `x = x * y`  | `x = 3; x *= 4; x`      | `12`      |
+| `/=`     | `x = x / y`  | `x = 30; x /= 2; x`     | `15`      |
+| `%=`     | `x = x % y`  | `x = 30; x %= 4; x`     | `2`       |
+| `**=`    | `x = x ** y` | `x = 3; x **= 2; x`     | `9`       |
 
-| Operador | Descrição                | Exemplo                 | Resultado |
-|----------|--------------------------|-------------------------|-----------|
-| `+=`     | `x = x + y`              | `x = 3; x += 4; x`      | `7`       |
-| `-=`     | `x = x - y`              | `x = 3; x -= 4; x`      | `-1`      |
-| `*=`     | `x = x * y`              | `x = 3; x *= 4; x`      | `12`      |
-| `/=`     | `x = x / y`              | `x = 30; x /= 2; x`     | `15`      |
-| `%=`     | `x = x % y`              | `x = 30; x %= 4; x`     | `2`       |
-| `**=`    | `x = x ** y`             | `x = 3; x **= 2; x`     | `9`       |
+#### Operadores de comparação
 
----
+Uma comparação sempre devolve `true` (verdadeiro) ou `false` (falso).
 
-#### Operadores de Comparação
+| Operador | Descrição                                        | Exemplo        | Resultado |
+|----------|--------------------------------------------------|----------------|-----------|
+| `==`     | Igualdade de valor                               | `5 == "5"`     | `true`    |
+| `===`    | Igualdade de valor e de tipo (igualdade estrita) | `5 === "5"`    | `false`   |
+| `!=`     | Diferença de valor                               | `5 != 2 + 3`   | `false`   |
+| `!==`    | Diferença de valor ou de tipo                    | `5 !== "5"`    | `true`    |
+| `<`      | Menor                                            | `5 < 10`       | `true`    |
+| `>`      | Maior                                            | `5 > 10`       | `false`   |
+| `<=`     | Menor ou igual                                   | `5 <= 5 + 3`   | `true`    |
+| `>=`     | Maior ou igual                                   | `5 >= 13`      | `false`   |
 
-| Operador | Descrição         | Exemplo            | Resultado |
-|----------|-------------------|--------------------|-----------|
-| `==`     | Igualdade de valores  | `5 == "5"`        | `true`    |
-| `===`    | Igualdade de tipo e valor (igualdade restrita)            | `5 === "5"`       | `false`    |
-| `!=`     | Diferente         | `5 != 2 + 3`      | `false`   |
-| `<`      | Menor             | `5 < 10`           | `true`    |
-| `>`      | Maior             | `5 > 10`           | `false`   |
-| `<=`     | Menor ou igual    | `5 <= 5 + 3`       | `true`    |
-| `>=`     | Maior ou igual    | `5 >= 13`          | `false`   |
+Prefira `===` e `!==`. O `==` converte os tipos antes de comparar, e por isso `5 == "5"` dá `true` mesmo comparando um número com um texto.
 
----
+Para saber mais: [W3Schools – operadores](https://www.w3schools.com/js/js_operators.asp) e [MDN – matemática básica](https://developer.mozilla.org/pt-BR/docs/Learn/JavaScript/First_steps/Math).
 
-### Condicional no JavaScript
+### Condicionais
 
-[Veja um exemplo](https://github.com/marcospontoexe/Javascript/tree/main/material%20did%C3%A1tico/curso%20em%20v%C3%ADdeo/06-condi%C3%A7%C3%B5es).
+As condicionais permitem que o programa tome decisões, executando um bloco de código ou outro conforme uma condição.
 
-**Condicional**  
-Permite tomada de decisão. A estrutura mais simples está apresentada a seguir:
+[Veja exemplos de `if` e `switch`](https://github.com/marcospontoexe/Javascript/tree/main/material%20did%C3%A1tico/curso%20em%20v%C3%ADdeo/06-condi%C3%A7%C3%B5es).
+
+#### if e else
+
+O `if` executa um bloco só quando a condição é verdadeira:
 
 ```js
 if (condição) {
-  // bloco a ser executado se a "condição" for VERDADEIRA  
+  // bloco executado se a "condição" for VERDADEIRA
 }
 ```
 
-Porém, é possível encadear várias tomadas de decisão:
+Para testar várias condições em sequência, encadeie com `else if` e termine com `else`, que roda quando nenhuma condição anterior foi verdadeira:
 
 ```js
 if (condição1) {
-  // bloco a ser executado se a "condição1" for VERDADE  
+  // bloco executado se a "condição1" for VERDADEIRA
 } else if (condição2) {
- // bloco a ser executado se a "condição1" for FALSA e a "condição2" for VERDADE  
+  // bloco executado se a "condição1" for FALSA e a "condição2" for VERDADEIRA
 } else {
- // bloco a ser executado se a "condição1" for FALSA e a "condição2" for FALSA
+  // bloco executado se a "condição1" e a "condição2" forem FALSAS
 }
 ```
 
-> **SAIBA MAIS**  
-> - [https://www.w3schools.com/js/js_if_else.asp](https://www.w3schools.com/js/js_if_else.asp)  
-> - [https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Statements/if...else](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Statements/if...else)
+Para saber mais: [W3Schools – if...else](https://www.w3schools.com/js/js_if_else.asp) e [MDN – if...else](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Statements/if...else).
 
----
+#### switch
 
-### Switch no JavaScript
-
-**Switch**  
-Poderosa estrutura para tomada de decisão que permite selecionar um ou vários blocos de  
-comandos para serem executados. É uma alternativa mais estruturada para encadeamentos  
-de `if/else`:
+O `switch` compara uma expressão com vários valores e executa o bloco do `case` que for igual a ela. É uma alternativa mais organizada a uma sequência longa de `if/else` que testa sempre a mesma variável.
 
 ```js
 switch(expression) {
   case x:
-    // bloco de código executa se "expression" é igual a x
+    // bloco executado se "expression" for igual a x
     break;
   case y:
-    // bloco de código executa se "expression" é igual a y
+    // bloco executado se "expression" for igual a y
     break;
   default:
-    // bloco de código executa se "expression" é diferente de x e diferente de y
+    // bloco executado se "expression" for diferente de x e de y
 }
 ```
 
-> **SAIBA MAIS**  
-> - [https://www.w3schools.com/js/js_switch.asp](https://www.w3schools.com/js/js_switch.asp)  
-> - [https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Statements/switch](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Statements/switch)
+O `break` encerra o `switch`. Sem ele, o código continua e executa também os blocos dos `case` seguintes, mesmo que eles não sejam iguais à expressão. Isso serve quando vários valores devem rodar o mesmo bloco; nos outros casos, termine cada `case` com `break`.
 
----
+Para saber mais: [W3Schools – switch](https://www.w3schools.com/js/js_switch.asp) e [MDN – switch](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Statements/switch).
 
-### Laço de repetição no JavaScript
+### Laços de repetição
 
-**Laço de repetição (loop)**  
-A estrutura mais simples do tipo `for` está apresentada a seguir:
+Um laço de repetição (loop) repete um bloco de código enquanto uma condição for verdadeira. O `for` reúne numa só linha o valor inicial, a condição e o incremento:
 
 ```js
 for (let i = 0; i < 5; i++) {
@@ -367,7 +400,7 @@ for (let i = 0; i < 5; i++) {
 }
 ```
 
-Também, temos a alternativa para o loop do tipo `while`, cuja estrutura básica está apresentada a seguir:
+O `while` só recebe a condição, e o incremento fica dentro do bloco. Este código mostra no console as mesmas cinco linhas do anterior, de `O número é 0` a `O número é 4`:
 
 ```js
 let i = 0;
@@ -377,162 +410,145 @@ while (i < 5) {
 }
 ```
 
-> **SAIBA MAIS**  
-> - [https://www.w3schools.com/js/js_loop_for.asp](https://www.w3schools.com/js/js_loop_for.asp)  
-> - [https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Statements/for](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Statements/for)  
-> - [https://www.w3schools.com/js/js_loop_while.asp](https://www.w3schools.com/js/js_loop_while.asp)  
-> - [https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Statements/while](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Statements/while)
+Se faltar o `i++`, a condição nunca fica falsa e o laço não termina.
 
----
+Os exercícios [Contador](https://github.com/marcospontoexe/Javascript/tree/main/material%20did%C3%A1tico/curso%20em%20v%C3%ADdeo/EXERC%C3%8DCIOS/03-contador) e [Tabuada](https://github.com/marcospontoexe/Javascript/tree/main/material%20did%C3%A1tico/curso%20em%20v%C3%ADdeo/EXERC%C3%8DCIOS/04-tabuada) usam o `for` na prática.
 
-### Array no JavaScript 
-Variável estruturada que mantém elementos que possuem características em comum, de forma ordenada:
+Para saber mais: [W3Schools – for](https://www.w3schools.com/js/js_loop_for.asp), [MDN – for](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Statements/for), [W3Schools – while](https://www.w3schools.com/js/js_loop_while.asp) e [MDN – while](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Statements/while).
 
-[Veja um exemplo](https://github.com/marcospontoexe/Javascript/tree/main/material%20did%C3%A1tico/curso%20em%20v%C3%ADdeo/08-variaveis_compostas(array)/01-array).
+### Arrays
+
+Um array é uma variável que guarda uma lista ordenada de valores:
 
 ```js
-let frutas = ['Abacate', 'Uva', 'Limão'];
+const frutas = ['Abacate', 'Uva', 'Limão'];
 ```
 
-Uma das maneiras mais comuns para percorrer e acessar cada um dos elementos de um array é com um laço de repetição do tipo `for`:
+Cada item tem uma posição, chamada índice, que começa em 0: `frutas[0]` é `'Abacate'` e `frutas[1]` é `'Uva'`. A propriedade `length` diz quantos itens o array tem. Para passar por todos os itens, o mais comum é usar um laço `for`, como nesta página:
 
 ```html
 <!DOCTYPE html>
 <html>
+<head>
+<meta charset="utf-8">
+</head>
 <body>
 <h2>JavaScript Arrays</h2>
 <p id="texto1"></p>
 <p id="texto2"></p>
 <p id="texto3"></p>
 <script>
-  var frutas = ['Abacate', 'Uva', 'Limão'];
-  var minhaFruta = frutas[1];   // Uva
-  var fTam = frutas.length;     // Informa o total de elementos no array
+  const frutas = ['Abacate', 'Uva', 'Limão'];
+  const minhaFruta = frutas[1];   // Uva (o índice começa em 0)
+  const fTam = frutas.length;     // Total de itens do array: 3
   document.getElementById("texto1").innerHTML = 'Minha fruta = ' + minhaFruta;
   document.getElementById("texto2").innerHTML = 'Total de frutas = ' + fTam;
 
-  var text = "<ul>";
-  for (let i = 0; i < fTam; i++) {          // For que percorre o array e
-    text += "<li>" + frutas[i] + "</li>";   // monta o HTML de lista
+  let text = "<ul>";                        // Começa o HTML da lista
+  for (let i = 0; i < fTam; i++) {          // Percorre o array e
+    text += "<li>" + frutas[i] + "</li>";   // acrescenta um item por fruta
   }
-  text += "</ul>";                                    // finaliza o HTML de lista
-  document.getElementById("texto3").innerHTML = text; // Mostra lista de frutas
+  text += "</ul>";                                    // Fecha o HTML da lista
+  document.getElementById("texto3").innerHTML = text; // Mostra a lista de frutas
 </script>
 </body>
 </html>
 ```
 
-![Figura)](https://github.com/marcospontoexe/Javascript/blob/main/imagens/4.jpeg) 
+![Página "JavaScript Arrays" com "Minha fruta = Uva", "Total de frutas = 3" e a lista Abacate, Uva e Limão](https://github.com/marcospontoexe/Javascript/blob/main/imagens/4.jpeg)
 
-> **SAIBA MAIS**  
-> - [https://www.w3schools.com/js/js_arrays.asp](https://www.w3schools.com/js/js_arrays.asp)  
-> - [https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/Array](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/Array)
+[Veja um exemplo](https://github.com/marcospontoexe/Javascript/tree/main/material%20did%C3%A1tico/curso%20em%20v%C3%ADdeo/08-variaveis_compostas(array)/01-array).
 
----
+Para saber mais: [W3Schools – arrays](https://www.w3schools.com/js/js_arrays.asp) e [MDN – Array](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/Array).
 
-## DOM – Visão geral
+### DOM
 
-O **Document Object Model (DOM)** é a representação dos objetos que compõem a estrutura e o conteúdo de um documento na Web. Com base nessa estrutura de árvore de objetos, o JavaScript consegue acessar e alterar todos os elementos em um documento HTML.
+O DOM (Document Object Model) é a forma como o navegador representa a página: cada tag do HTML vira um objeto numa árvore, e o JavaScript consegue ler e alterar qualquer um deles.
 
-![Figura 3: Document Object Model (DOM))](https://github.com/marcospontoexe/Javascript/blob/main/imagens/5.jpg) 
+Na imagem abaixo, o `window` é a janela do navegador. Dentro dele estão o `document`, que é a página, e objetos como `location` (o endereço da página) e `history` (o histórico de navegação). Esses objetos da janela formam o BOM (Browser Object Model). A partir do `document`, a árvore segue a estrutura do HTML: `html`, que se divide em `head` e `body`, e assim por diante.
 
-* [Veja um exemplo](https://github.com/marcospontoexe/Javascript/tree/main/material%20did%C3%A1tico/curso%20em%20v%C3%ADdeo/04-DOM).
+![Árvore DOM: window no topo, ligado a location, document e history; document leva a html, que se divide em head (com meta e title) e body (com h1, dois p, sendo um deles com strong, e div)](https://github.com/marcospontoexe/Javascript/blob/main/imagens/5.jpg)
 
-**Estrutura:**
+[Veja um exemplo](https://github.com/marcospontoexe/Javascript/tree/main/material%20did%C3%A1tico/curso%20em%20v%C3%ADdeo/04-DOM).
 
-- **Node (ou Nó):** na árvore de objetos, representa a classe base do DOM, na qual outros objetos da API DOM são baseados, permitindo assim que diferentes tipos de objetos sejam usados de forma semelhante.  
-- **Elemento:** representa um elemento de programa como um pacote, classe ou método.  
-- **Attr:** é usado para representar um atributo de um elemento.  
-- **Texto:** é o conteúdo interno de um elemento ou Attr.  
-- **Document:** representa o documento como um todo.
+Os principais tipos de objeto da árvore são:
 
-> **SAIBA MAIS**  
-> - [https://developer.mozilla.org/pt-BR/docs/Web/API/Document_Object_Model/Introduction](https://developer.mozilla.org/pt-BR/docs/Web/API/Document_Object_Model/Introduction)  
-> - [https://www.w3schools.com/js/js_htmldom.asp](https://www.w3schools.com/js/js_htmldom.asp)
+- **Node (nó):** o tipo base. Todo item da árvore é um nó, e por isso elementos, atributos e textos podem ser tratados de forma parecida.
+- **Element (elemento):** uma tag HTML, como `<p>` ou `<div>`.
+- **Attr (atributo):** um atributo de um elemento, como o `id` ou o `src`.
+- **Text (texto):** o texto que fica dentro de um elemento.
+- **Document:** a página inteira. É pelo `document` que o JavaScript começa a procurar os elementos.
 
----
+Para saber mais: [MDN – introdução ao DOM](https://developer.mozilla.org/pt-BR/docs/Web/API/Document_Object_Model/Introduction) e [W3Schools – HTML DOM](https://www.w3schools.com/js/js_htmldom.asp).
 
-## Métodos mais comuns do DOM para selecionar elementos HTML
+### Como selecionar elementos
 
-Para realizar alguma operação em um elemento HTML, precisamos encontrar esse elemento no JavaScript, para então alterar seu valor interno, seu estilo, seu foco, e assim por diante. Para isso, temos os métodos descritos a seguir:
+Para mudar um elemento (o texto, o estilo, o foco), o JavaScript primeiro precisa encontrá-lo. Os métodos mais usados são estes:
 
-- `document.getElementById('id')`  
-  Seleciona o elemento com base no seu `id`. Em geral, o `id` é único, logo o método retorna o elemento exclusivamente. Se houver mais elementos com o mesmo `id`, ele retornará o primeiro que encontrar.
+- `document.getElementById('id')` devolve o elemento com aquele `id`. O `id` deve ser único na página; se houver repetição, o método devolve o primeiro.
+- `document.getElementsByClassName('classe')` devolve uma coleção, parecida com um array, com todos os elementos que têm aquela classe. Para pegar só o primeiro, use o índice: `document.getElementsByClassName('classe')[0]`.
+- `document.querySelector('seletor')` devolve o primeiro elemento que combina com um seletor CSS. O seletor pode ser um `id`, uma classe, uma tag ou uma combinação deles, como em `document.querySelector('#meuId')` ou `document.querySelector('.minhaClasse p')`.
+- `document.querySelectorAll('seletor')` funciona como o anterior, mas devolve todos os elementos que combinam com o seletor. Por exemplo, `document.querySelectorAll('.class1 p')` devolve todos os `<p>` que estão dentro de um elemento com `class="class1"`.
 
-- `document.getElementsByClassName('class')`  
-  Seleciona os elementos com base no nome de classe. Retorna uma coleção (tipo array) de elementos que tenham a mesma classe.
-  É possível selecionar apenas um dos objetos: `document.getElementsByClassName('class')[0]`
+Para saber mais: [W3Schools – elementos do DOM](https://www.w3schools.com/js/js_htmldom_elements.asp) e, na MDN, [getElementById](https://developer.mozilla.org/pt-BR/docs/Web/API/Document/getElementById), [getElementsByClassName](https://developer.mozilla.org/pt-BR/docs/Web/API/Document/getElementsByClassName), [getElementsByName](https://developer.mozilla.org/pt-BR/docs/Web/API/Document/getElementsByName), [getElementsByTagName](https://developer.mozilla.org/pt-BR/docs/Web/API/Document/getElementsByTagName), [querySelector](https://developer.mozilla.org/pt-BR/docs/Web/API/Document/querySelector) e [querySelectorAll](https://developer.mozilla.org/pt-BR/docs/Web/API/Document/querySelectorAll).
 
-- `document.querySelector('seletor')`  
-  Seleciona um único elemento, o _primeiro_ que satisfaz seu parâmetro, que pode ser um `id`, um nome de classe ou mesmo uma tag HTML. Exemplo: `document.querySelector('#meuId')` ou `document.querySelector('.minhaClasse p')`.
+### Eventos
 
-- `document.querySelectorAll('seletor')`  
-  Seleciona **todos** os elementos que satisfazem seu parâmetro, que pode ser um `id`, um nome de classe ou mesmo uma tag HTML. Exemplo: `document.querySelectorAll('.class1 p')` retorna todos os elementos `<p>` que estão dentro de um elemento com `class="class1"`.
+Um evento é algo que acontece na página, como um clique, uma tecla apertada ou o envio de um formulário, e o JavaScript pode reagir a ele. A forma recomendada de ligar um evento a um elemento é o método `addEventListener`, no lugar do atributo `onclick` usado nos primeiros exemplos. Para o código não procurar elementos que ainda não foram carregados, ele costuma ficar dentro do evento `DOMContentLoaded`.
 
----
+[Veja exemplos com eventos](https://github.com/marcospontoexe/Javascript/tree/main/material%20did%C3%A1tico/curso%20em%20v%C3%ADdeo/05-eventos).
 
-## Atribuindo eventos JavaScript aos elementos do DOM corretamente
+#### Principais eventos
 
-Para manipular eventos de forma moderna e seguindo as melhores práticas, utilizamos o método `addEventListener` para associar eventos aos elementos do DOM (ao invés de utilizar atributos HTML diretamente nos elementos). Além disso, garantimos que nossa interação com os elementos da página aconteça somente após o carregamento completo do DOM utilizando o evento `DOMContentLoaded`.
+| Evento      | Quando acontece                                   |
+|-------------|---------------------------------------------------|
+| `click`     | Um elemento é clicado.                            |
+| `mouseover` | O ponteiro do mouse entra num elemento.           |
+| `mouseout`  | O ponteiro do mouse sai de um elemento.           |
+| `keydown`   | Uma tecla é pressionada.                          |
+| `keyup`     | Uma tecla é solta.                                |
+| `change`    | O valor de um campo de formulário muda.           |
+| `submit`    | Um formulário é enviado.                          |
+| `focus`     | Um elemento recebe o foco.                        |
+| `blur`      | Um elemento perde o foco.                         |
 
-* [Exemplo usando eventos](https://github.com/marcospontoexe/Javascript/tree/main/material%20did%C3%A1tico/curso%20em%20v%C3%ADdeo/05-eventos).
+#### addEventListener
 
-### Principais eventos JavaScript
-
-| Evento      | Descrição                                                           |
-|-------------|---------------------------------------------------------------------|
-| `click`     | Disparado quando um elemento é clicado.                             |
-| `mouseover` | Disparado quando o ponteiro do mouse passa sobre um elemento.       |
-| `mouseout`  | Ocorre quando o ponteiro do mouse sai de um elemento.               |
-| `keydown`   | Disparado quando uma tecla é pressionada.                           |
-| `keyup`     | Disparado quando uma tecla é liberada.                              |
-| `change`    | Disparado quando o valor de um elemento de entrada muda.            |
-| `submit`    | Disparado quando um formulário é enviado.                            |
-| `focus`     | Ocorre quando um elemento recebe foco.                              |
-| `blur`      | Ocorre quando um elemento perde o foco.                             |
-
----
-
-### `addEventListener`
-
-O método `addEventListener` permite adicionar múltiplos manipuladores de eventos a um elemento sem sobrescrever manipuladores de eventos existentes.
-
-_Exemplo de uso:_
+O `addEventListener` liga uma função a um evento de um elemento. Um mesmo elemento pode ter várias funções para o mesmo evento, e uma não apaga a outra. Com o atributo `onclick`, cada nova função substitui a anterior.
 
 ```js
-//Adiciona evento de click a um botão com id=meuBotao
+// Adiciona o evento de clique a um botão com id="meuBotao"
 document.getElementById('meuBotao').addEventListener('click', function() {
     alert('Botão clicado!');
 });
 
-//Adiciona evento de change a um input com id=cpf
+// Adiciona o evento de mudança de valor a um campo com id="cpf"
 document.getElementById('cpf').addEventListener('change', function() {
     alert('Realizando validação do CPF!');
 });
 ```
 
----
+Esse trecho só funciona numa página que tenha um botão com `id="meuBotao"` e um campo com `id="cpf"`.
 
-### `DOMContentLoaded`
+#### DOMContentLoaded
 
-Além dos eventos padrão, como `click`, `change`, `focus`, etc., é importante ficarmos atentos ao `DOMContentLoaded`, que é disparado quando o HTML inicial foi completamente carregado e analisado pelo navegador. Ou seja, no momento de seu disparo, todos os elementos do DOM já estão disponíveis para serem acessados pelo JavaScript, e assim garantimos que a manipulação da página irá ocorrer sem erros inesperados.
-
-_Exemplo de uso:_
+O evento `DOMContentLoaded` é disparado quando o navegador termina de ler o HTML da página. A partir desse momento, todos os elementos já existem e podem ser acessados. Colocar o código dentro dele evita erros de elemento não encontrado, mesmo que o `<script>` esteja no `<head>`.
 
 ```js
 document.addEventListener('DOMContentLoaded', function() {
-    //Imprime no console um aviso quando a página foi carregada
+    // Avisa no console que a página foi carregada
     console.log('O DOM foi completamente carregado e analisado.');
-    // Inserimos aqui nosso código JavaScript que manipula elementos do DOM
+    // Aqui entra o código que mexe nos elementos da página
 });
 ```
 
-_Exemplo completo:_
+A página a seguir usa o `addEventListener` e o `DOMContentLoaded` juntos, com três eventos distribuídos entre dois botões.
 
 ```html
 <!DOCTYPE html>
 <html>
 <head>
+    <meta charset="utf-8">
     <title>Exemplo de Eventos com JavaScript</title>
 </head>
 <body>
@@ -545,77 +561,52 @@ _Exemplo completo:_
     <p id="mensagemHover"></p>
 
     <script>
-    //Adiciona evento de carregamento de página ao documento
+    // Adiciona o evento de carregamento da página ao documento
     document.addEventListener('DOMContentLoaded', function() {
-        
-        // Atribuindo evento de clique ao primeiro botão
+
+        // Atribui o evento de clique ao primeiro botão
         const botaoClique = document.getElementById('botaoClique');
         botaoClique.addEventListener('click', function() {
             const mensagemClique = document.getElementById('mensagemClique');
             mensagemClique.innerHTML = 'O botão de clique foi clicado!';
         });
 
-        // Atribuindo evento de mouseover ao segundo botão
+        // Atribui o evento de mouseover ao segundo botão
         const botaoHover = document.getElementById('botaoHover');
         botaoHover.addEventListener('mouseover', function() {
             const mensagemHover = document.getElementById('mensagemHover');
             mensagemHover.innerHTML = 'Você passou o mouse sobre o botão!';
         });
 
-        // Atribuindo evento de mouseout ao segundo botão
+        // Atribui o evento de mouseout ao segundo botão
         botaoHover.addEventListener('mouseout', function() {
             const mensagemHover = document.getElementById('mensagemHover');
             mensagemHover.innerHTML = 'Você tirou o mouse do botão!';
         });
-        
+
     });
     </script>
 </body>
 </html>
 ```
 
-**Explicação do Exemplo:**
-1. **`DOMContentLoaded`:** Garante que o código dentro da função só seja executado após o DOM ter sido completamente carregado e analisado.
-2. **`addEventListener` para Clique:** Adiciona um manipulador de evento `click` a um botão com `id="meuBotao"`, que atualiza o conteúdo do parágrafo `mensagemClique` quando o botão é clicado.
-3. **`addEventListener` para Mouseover:** Adiciona um manipulador de evento `mouseover` ao segundo botão, que atualiza o conteúdo do parágrafo `mensagemHover` quando o mouse passa sobre o botão.
-4. **`addEventListener` para Mouseout:** Adiciona um manipulador de evento `mouseout` ao segundo botão, que atualiza o conteúdo do parágrafo `mensagemHover` quando o mouse sai do botão.
- 
-#### Resultado Esperado
-Ao clicar no botão "Clique em mim", o parágrafo mensagemClique exibirá "O botão de clique
-foi clicado!".
-Ao passar o mouse sobre o botão "Passe o mouse sobre mim", o parágrafo mensagemHover
-exibirá "Você passou o mouse sobre o botão!".
-Ao tirar o mouse do botão "Passe o mouse sobre mim", o parágrafo mensagemHover exibirá
-"Você tirou o mouse do botão!".
+Como a página funciona:
 
+- O código todo está dentro do `DOMContentLoaded`, então só roda depois que o navegador leu a página inteira.
+- O botão "Clique em mim" (`botaoClique`) tem um evento `click`. Ao clicar nele, o parágrafo `mensagemClique` mostra "O botão de clique foi clicado!".
+- O botão "Passe o mouse sobre mim" (`botaoHover`) tem dois eventos. No `mouseover`, quando o mouse entra no botão, o parágrafo `mensagemHover` mostra "Você passou o mouse sobre o botão!". No `mouseout`, quando o mouse sai, a mensagem muda para "Você tirou o mouse do botão!".
 
-> **SAIBA MAIS**  
-> - [https://www.w3schools.com/js/js_htmldom_elements.asp](https://www.w3schools.com/js/js_htmldom_elements.asp)  
-> - [https://developer.mozilla.org/pt-BR/docs/Web/API/Document/getElementById](https://developer.mozilla.org/pt-BR/docs/Web/API/Document/getElementById)  
-> - [https://developer.mozilla.org/pt-BR/docs/Web/API/Document/getElementsByClassName](https://developer.mozilla.org/pt-BR/docs/Web/API/Document/getElementsByClassName)  
-> - [https://developer.mozilla.org/pt-BR/docs/Web/API/Document/getElementsByName](https://developer.mozilla.org/pt-BR/docs/Web/API/Document/getElementsByName)  
-> - [https://developer.mozilla.org/pt-BR/docs/Web/API/Document/getElementsByTagName](https://developer.mozilla.org/pt-BR/docs/Web/API/Document/getElementsByTagName)  
-> - [https://developer.mozilla.org/pt-BR/docs/Web/API/Document/querySelector](https://developer.mozilla.org/pt-BR/docs/Web/API/Document/querySelector)  
-> - [https://developer.mozilla.org/pt-BR/docs/Web/API/Document/querySelectorAll](https://developer.mozilla.org/pt-BR/docs/Web/API/Document/querySelectorAll)
+### Exemplos de manipulação do DOM
 
----
+Os cinco exemplos abaixo selecionam elementos e mudam a página. Cada um altera uma coisa diferente: vários elementos de uma vez, um atributo, o conteúdo, o estilo e a visibilidade. O primeiro roda sozinho quando a página abre; nos outros quatro, a mudança acontece no clique de um botão.
 
-## Exemplos de Manipulação de Elementos HTML com JavaScript
+#### Exemplo 1: alterar vários elementos de uma vez
 
-Agora que vimos algumas das principais estruturas do JavaScript, vamos ver essas operações em funcionamento, para verificar como elas podem auxiliar a incrementar a interatividade do documento web, adicionando dinamicidade aos elementos da página HTML.
-
----
-
-### Exemplo 1: Alterando um conjunto de elementos HTML
-
-**PRÁTICA: Selecionando elemento HTML com JavaScript**
-
-Um grupo de elementos `<p>` HTML, subordinados a uma `<div class="textos">`, é alterado  
-conjuntamente via laço de repetição. Verifique os comentários ao lado do código para  
-acompanhar a lógica do programa.
+O laço `for` percorre os três `<p>` de dentro da `<div class="textos">` e escreve um número em cada um.
 
 ```html
 <!DOCTYPE html>
+<html lang="pt-BR">
 <head>
   <meta charset="utf-8">
   <title>Teste de Comandos JS</title>
@@ -641,7 +632,7 @@ acompanhar a lógica do programa.
   </div>
   <script>
     // Seleciona todos os <p> dentro de .textos
-    var textos = document.querySelectorAll('.textos p');
+    const textos = document.querySelectorAll('.textos p');
     for (let i = 0; i < textos.length; i++) {
       textos[i].textContent = i + 1;
     }
@@ -650,24 +641,20 @@ acompanhar a lógica do programa.
 </html>
 ```
 
-> **Observe no código HTML:**  
-> - O elemento HTML `<div class="textos">` agrupa outros 3 elementos `<p>`.  
-> - Um dos elementos de `class="textos"` é acessado pelo laço de repetição `for (...; ...; ...)`.  
-> - O método `querySelectorAll('.textos p')` retorna um _NodeList_ (semelhante a um array) com os elementos `<p>` agrupados em `.textos`, que são:  
->   - `<p class="texto1"></p>`  
->   - `<p class="texto2"></p>`  
->   - `<p class="texto3"></p>`  
-> - O valor `textos.length` informa o total de elementos do array.
+O que acontece no código:
 
-![Figura 4: Alterando um grupo de elementos HTML com JavaScript](https://github.com/marcospontoexe/Javascript/blob/main/imagens/6.jpeg)  
+- `querySelectorAll('.textos p')` devolve uma NodeList, uma lista parecida com um array, com os três `<p>` de dentro de `.textos`.
+- `textos.length` dá o total de itens da lista, 3, e o laço usa esse valor para saber quando parar.
+- A cada volta, `textContent` troca o texto de um parágrafo pelo número `i + 1`, que vai de 1 a 3.
+- Aqui o `DOMContentLoaded` não faz falta, porque o `<script>` está no fim do `<body>` e os parágrafos já existem quando ele roda.
 
----
+![Página "Comandos JS" com os números 1, 2 e 3, um em cada parágrafo](https://github.com/marcospontoexe/Javascript/blob/main/imagens/6.jpeg)
 
-### Exemplo 2: Alterando os atributos de elementos HTML
+#### Exemplo 2: alterar um atributo
 
-**PRÁTICA: Selecionando elemento HTML com JavaScript**
+Dois botões trocam o atributo `src` de uma `<img>` (o endereço do arquivo da imagem) para acender ou apagar uma lâmpada.
 
-O uso de um botão HTML (`<button>`) permite chamar um trecho em JavaScript que acessa o elemento HTML `<img>` e altera o valor do seu atributo `src`. Para que o exemplo funcione, você deve ter no mesmo diretório de seu HTML uma pasta contendo uma imagem de uma lâmpada acesa e outra apagada.
+As imagens da lâmpada não estão neste repositório. Para o exemplo funcionar, crie uma pasta `img` ao lado do arquivo HTML e coloque nela duas imagens com estes nomes: `lamp_On.png`, com a lâmpada acesa, e `lamp_Off.png`, com a lâmpada apagada.
 
 ```html
 <!DOCTYPE html>
@@ -721,15 +708,11 @@ O uso de um botão HTML (`<button>`) permite chamar um trecho em JavaScript que 
 </html>
 ```
 
-![Figura 5: Alterando atributos HTML com JavaScript](https://github.com/marcospontoexe/Javascript/blob/main/imagens/7.jpeg)  
+![Página "JS pode alterar os atributos de elementos HTML" com a imagem de uma lâmpada e os botões "Acende a Lâmpada" e "Apaga a Lâmpada"](https://github.com/marcospontoexe/Javascript/blob/main/imagens/7.jpeg)
 
----
+#### Exemplo 3: alterar o conteúdo
 
-### Exemplo 3: Alterando o conteúdo interno de elementos HTML
-
-**PRÁTICA: Troca de conteúdo de elemento HTML com JavaScript**
-
-O uso de um botão HTML (`<button>`) permite chamar um trecho em JavaScript que acessa o elemento HTML `<p>` e altera o valor do seu conteúdo interno.
+A propriedade `innerHTML` troca o texto de um `<p>`: um botão põe uma frase nova, e o outro volta à frase original.
 
 ```html
 <!DOCTYPE html>
@@ -781,16 +764,11 @@ O uso de um botão HTML (`<button>`) permite chamar um trecho em JavaScript que 
 </html>
 ```
 
-![Figura 6: Alterando conteúdo HTML com JavaScript](https://github.com/marcospontoexe/Javascript/blob/main/imagens/8.jpeg)  
-<!-- #ParaTodosVerem -->
+![Página "JS pode alterar o conteúdo interno de elementos HTML" com o texto original e os botões para mudar o texto e para voltar ao original](https://github.com/marcospontoexe/Javascript/blob/main/imagens/8.jpeg)
 
----
+#### Exemplo 4: alterar o estilo
 
-### Exemplo 4: Alterando o estilo de elementos HTML
-
-**PRÁTICA: Troca de estilo de elemento HTML com JavaScript**
-
-O uso de um botão HTML (`<button>`) permite chamar um trecho em JavaScript que acessa o elemento HTML `<p>` e altera o valor do seu CSS `style.fontSize`.
+Este exemplo muda o tamanho da fonte de um `<p>` com a propriedade `style.fontSize`, que corresponde ao `font-size` do CSS. Um botão aumenta a fonte para 20px, e o outro usa o valor `medium` para voltar ao tamanho padrão.
 
 ```html
 <!DOCTYPE html>
@@ -842,16 +820,11 @@ O uso de um botão HTML (`<button>`) permite chamar um trecho em JavaScript que 
 </html>
 ```
 
-![Figura 7: Alterando estilo HTML com JavaScript](https://github.com/marcospontoexe/Javascript/blob/main/imagens/9.jpeg)  
-<!-- #ParaTodosVerem -->
+![Página "JS pode alterar o estilo de elementos HTML" com um texto e os botões para mudar o tamanho da fonte e para voltar à fonte original](https://github.com/marcospontoexe/Javascript/blob/main/imagens/9.jpeg)
 
----
+#### Exemplo 5: ocultar e exibir um elemento
 
-### Exemplo 5: Ocultando ou exibindo um elemento HTML
-
-**PRÁTICA: Troca de estilo para ocultar ou exibir elemento HTML com JavaScript**
-
-O uso de um botão HTML (`<button>`) permite chamar um trecho em JavaScript que acessa o elemento HTML `<p>` e altera o valor do seu CSS `style.display`.
+Para esconder um elemento, basta mudar a propriedade `style.display` dele para `none`; para mostrá-lo de novo, use `block`. Neste exemplo, cada valor tem o seu botão.
 
 ```html
 <!DOCTYPE html>
@@ -903,9 +876,8 @@ O uso de um botão HTML (`<button>`) permite chamar um trecho em JavaScript que 
 </html>
 ```
 
-![Figura 8: Ocultar ou exibir elemento HTML com JavaScript](https://github.com/marcospontoexe/Javascript/blob/main/imagens/10.jpeg)  
+![Página "JS pode ocultar ou mostrar elementos HTML" com um texto e os botões para ocultar e para mostrar o texto](https://github.com/marcospontoexe/Javascript/blob/main/imagens/10.jpeg)
 
----
+### Para continuar
 
-* [Veja exemplos usando funções](https://github.com/marcospontoexe/Javascript/tree/main/material%20did%C3%A1tico/curso%20em%20v%C3%ADdeo/09-funcoes).
-* [Veja exemplo usando objetos](https://github.com/marcospontoexe/Javascript/tree/main/material%20did%C3%A1tico/curso%20em%20v%C3%ADdeo/10-objeto).
+A apostila termina no DOM. Funções e objetos não têm teoria aqui, mas têm exemplos comentados: veja [funções](https://github.com/marcospontoexe/Javascript/tree/main/material%20did%C3%A1tico/curso%20em%20v%C3%ADdeo/09-funcoes) e [objetos](https://github.com/marcospontoexe/Javascript/tree/main/material%20did%C3%A1tico/curso%20em%20v%C3%ADdeo/10-objeto) no Curso em Vídeo. Os demais assuntos, como BOM e tratamento de erros, estão em [Exemplos por tópico](#exemplos-por-tópico).
